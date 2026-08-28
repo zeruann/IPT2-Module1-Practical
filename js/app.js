@@ -1,47 +1,44 @@
-// ADD STUDENT FUNCTION
-document.getElementById('addStudentButton').addEventListener('click', addStudent);
+document.addEventListener('DOMContentLoaded', () => {
+
+    // ADD STUDENT FUNCTION
+    const addStudentBtn = document.getElementById('addStudentButton');
+    if (addStudentBtn) {
+        addStudentBtn.addEventListener('click', addStudent);
+    }
+
+    // ADD SUBJECT FUNCTION
+    const addSubjectBtn = document.getElementById('addSubject');
+    if (addSubjectBtn) {
+        addSubjectBtn.addEventListener('click', addSubject);
+    }
+
+});
 
 function addStudent() {
-    // Get values from the form
     const idNumber = document.getElementById('idNumber').value.trim();
     const firstName = document.getElementById('firstName').value.trim();
     const middleName = document.getElementById('middleName').value.trim();
     const lastName = document.getElementById('lastName').value.trim();
 
-    // Basic validation
     if (!idNumber || !firstName || !lastName) {
         alert('Please fill in at least ID Number, Firstname, and Lastname.');
         return;
     }
 
-    // Build the new table row
     const table = document.getElementById('table-content');
     const row = document.createElement('tr');
-
     row.innerHTML = `
         <td>${idNumber}</td>
         <td>${firstName}</td>
         <td>${middleName}</td>
         <td>${lastName}</td>
     `;
-
     table.appendChild(row);
 
-    // Clear the form after adding
     document.getElementById('studentForm').reset();
 }
 
-
-
-// SUBJECT FUNCTION 
-
-
 let subjects = [];
-
-document.addEventListener('DOMContentLoaded', () => {
-    const addSubjectBtn = document.getElementById('addSubject');
-    addSubjectBtn.addEventListener('click', addSubject);
-});
 
 function addSubject() {
     const codeInput = document.getElementById('subjectCode');
@@ -52,27 +49,25 @@ function addSubject() {
     const subjectName = nameInput.value.trim();
     const units = unitsInput.value.trim();
 
-    // Basic validation
     if (!subjectCode || !subjectName || !units) {
         alert('Please fill in Subject Code, Subject Name, and Units.');
         return;
     }
 
-    const newSubject = {
-        id: Date.now(), // unique id for delete/edit later
+    subjects.push({
+        id: Date.now(),
         code: subjectCode,
         name: subjectName,
         units: units
-    };
+    });
 
-    subjects.push(newSubject);
     renderSubjectTable();
     clearForm(codeInput, nameInput, unitsInput);
 }
 
 function renderSubjectTable() {
     const tableBody = document.getElementById('table-content');
-    tableBody.innerHTML = ''; // re-render from current data
+    tableBody.innerHTML = '';
 
     subjects.forEach(subject => {
         const row = document.createElement('tr');
@@ -91,7 +86,6 @@ function clearForm(...inputs) {
     inputs[0].focus();
 }
 
-// Simple safeguard against HTML injection in table cells
 function escapeHtml(str) {
     const div = document.createElement('div');
     div.textContent = str;
